@@ -61,7 +61,6 @@ public class MainActivity extends Activity implements RecognitionListener {
             if (st == TextToSpeech.SUCCESS) {
                 tts.setLanguage(Locale.UK);
                 speak("Jarvis online, Boss Ubaid.");
-                startListening();
             }
         });
         startForegroundService(new Intent(this, JarvisService.class));
@@ -207,6 +206,13 @@ public class MainActivity extends Activity implements RecognitionListener {
     int batteryPct() {
         BatteryManager bm = (BatteryManager) getSystemService(BATTERY_SERVICE);
         return bm.getIntProperty(BatteryManager.BATTERY_PROPERTY_CAPACITY);
+    }
+
+
+    @Override public void onRequestPermissionsResult(int req, String[] perms, int[] res) {
+        super.onRequestPermissionsResult(req, perms, res);
+        initSpeech();
+        startListening();
     }
 
     @Override public void onReadyForSpeech(Bundle p) {}
