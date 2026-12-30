@@ -2,7 +2,7 @@ apply plugin: 'com.android.application'
 
 android {
     namespace "com.ubaid.jarvis"
-    compileSdk 34
+    compileSdk 33
     defaultConfig {
         applicationId "com.ubaid.jarvis"
         minSdk 26
